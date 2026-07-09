@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SmartShop Cars</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body class="auth-body">
+    <main class="auth-page auth-single-page">
+        <section class="auth-intro">
+            <a class="logo" href="{% url 'register' %}">Smart<span>Shop</span></a>
+            <h1>Welcome back.</h1>
+            <p>Login with your registered username and password to open the car buying website.</p>
+            <div class="auth-stats">
+                <span>Verified cars</span>
+                <span>Easy checkout</span>
+                <span>Fast search</span>
+            </div>
+        </section>
+
+        <section class="auth-panel" aria-label="Login form">
+            {% if messages %}
+                <div class="message-list">
+                    {% for message in messages %}
+                        <p class="message {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form class="auth-card auth-single-card" method="post">
+                {% csrf_token %}
+                <div class="auth-heading">
+                    <p>Already registered</p>
+                    <h2>Login</h2>
+                </div>
+                <div class="field">
+                    <label for="login-username">Username</label>
+                    <input id="login-username" type="text" name="username" placeholder="Enter username" required>
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" type="password" name="password" placeholder="Enter password" required>
+                </div>
+                <button class="btn auth-btn" type="submit">Login</button>
+                <p class="auth-switch">New user? <a href="{% url 'register' %}">Register here</a></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

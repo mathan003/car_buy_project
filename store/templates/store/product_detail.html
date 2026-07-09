@@ -1,0 +1,22 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<section class="detail-page">
+    <div class="detail-image">
+        <img id="mainProductImage" src="{{ product.image.url }}" alt="{{ product.name }}">
+        <div class="gallery">
+            <img onclick="changeMainImage(this.src)" src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% for photo in product.gallery.all %}
+            <img onclick="changeMainImage(this.src)" src="{{ photo.image.url }}" alt="Gallery photo">
+            {% endfor %}
+        </div>
+    </div>
+    <div class="detail-info">
+        <p class="category-name">{{ product.category.name }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="price big">₹{{ product.price }}</p>
+        <p>{{ product.description }}</p>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <a class="btn" href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+    </div>
+</section>
+{% endblock %}

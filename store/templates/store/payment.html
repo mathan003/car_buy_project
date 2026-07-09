@@ -1,0 +1,62 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<section class="payment-page">
+    <h1>Payment</h1>
+
+    {% if cart_items %}
+        <div class="payment-grid">
+            <div class="payment-summary">
+                <h2>Order Summary</h2>
+                <div class="cart-list">
+                    {% for item in cart_items %}
+                        <div class="cart-item">
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                            <div>
+                                <h3>{{ item.product.name }}</h3>
+                                <p>Quantity: {{ item.quantity }}</p>
+                                <p>Subtotal: ₹{{ item.subtotal }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <h2 class="total">Total: ₹{{ total }}</h2>
+            </div>
+
+            <div class="payment-form">
+                <h2>Pay with</h2>
+
+                <form action="#" method="post">
+                    {% csrf_token %}
+
+                    <div class="field">
+                        <label>Payment Method</label>
+                        <select name="method" required>
+                            <option value="card">Card</option>
+                            <option value="upi">UPI</option>
+                            <option value="netbanking">Net Banking</option>
+                            <option value="cod">Cash on Delivery</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Card / UPI Details</label>
+                        <input type="text" name="details" placeholder="Enter card number or UPI id" />
+                    </div>
+
+                    <div class="field">
+                        <label>Billing Address</label>
+                        <textarea name="address" rows="4" placeholder="House no, street, city" ></textarea>
+                    </div>
+
+                    <button class="btn" type="submit">Pay ₹{{ total }}</button>
+
+                    <p class="note">Demo UI only — integrate a real payment gateway later.</p>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <p>Your cart is empty. <a href="{% url 'cart' %}">Go to cart</a></p>
+    {% endif %}
+</section>
+{% endblock %}
+

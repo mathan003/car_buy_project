@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | SmartShop Cars</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body class="auth-body">
+    <main class="auth-page auth-single-page">
+        <section class="auth-intro">
+            <a class="logo" href="{% url 'register' %}">Smart<span>Shop</span></a>
+            <h1>Create your account first.</h1>
+            <p>Register to save your details in the database, then login to browse cars and continue shopping.</p>
+            <div class="auth-stats">
+                <span>Verified cars</span>
+                <span>Easy checkout</span>
+                <span>Fast search</span>
+            </div>
+        </section>
+
+        <section class="auth-panel" aria-label="Registration form">
+            {% if messages %}
+                <div class="message-list">
+                    {% for message in messages %}
+                        <p class="message {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form class="auth-card auth-single-card" method="post">
+                {% csrf_token %}
+                <div class="auth-heading">
+                    <p>New customer</p>
+                    <h2>Register</h2>
+                </div>
+                <div class="field">
+                    <label for="register-username">Username</label>
+                    <input id="register-username" type="text" name="username" placeholder="Choose username" required>
+                </div>
+                <div class="field">
+                    <label for="register-email">Email</label>
+                    <input id="register-email" type="email" name="email" placeholder="you@example.com">
+                </div>
+                <div class="field">
+                    <label for="register-password">Password</label>
+                    <input id="register-password" type="password" name="password" placeholder="Create password" required>
+                </div>
+                <div class="field">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input id="confirm-password" type="password" name="confirm_password" placeholder="Confirm password" required>
+                </div>
+                <button class="btn auth-btn" type="submit">Create Account</button>
+                <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Login here</a></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

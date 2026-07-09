@@ -1,0 +1,86 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<section class="hero">
+    
+</section>
+<div class="banner-container">
+        
+        <!-- Brand Identification Mark -->
+        <div class="logo-area">
+            <div class="logo-box"></div>
+            <div class="logo-text">Sanjay</div>
+        </div>
+
+        <!-- Typography & Text Node Structure -->
+        <div class="content-left">
+            <h1 class="main-title">Need a <span>car ?</span></h1>
+            <p class="sub-title">Get the best price here</p>
+            <p class="description">
+                The SBcars Car Buying Project provides a modern solution for car purchasing by combining technology and convenience. It reduces manual effort and offers a better user experience through a digital platform.
+            </p>
+            
+            <!-- Call To Action & Metadata Footer Line -->
+            <div class="footer-row">
+                <a href="#" class="order-btn">Order Now</a>
+                <div class="contact-info">
+                    <span>📞</span> +91 93452 87172
+                </div>
+                <div class="web-info">
+                    <span>🌐</span> sanjaypro0504@gmail.com
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotional Value Add Layer -->
+        <div class="discount-tag">
+            discount
+            <strong>50% - 70% OFF</strong>
+        </div>
+
+        <!-- Graphic Asset Component -->
+        <div class="product-right">
+            <div class="car-graphic" role="img" aria-label="Red SUV Car Presentation">
+            </div>
+        </div>
+
+        <!-- Geometric Layout Enhancements -->
+        <div class="circle-bg"></div>
+        <div class="corner-circle"></div>
+
+    </div>
+
+
+<section class="categories">
+    <h2 style="color: rgb(255, 241, 241);">Categories</h2>
+    <div class="category-row">
+        <a class="category-card" href="{% url 'home' %}">All</a>
+        {% for category in categories %}
+        <a class="category-card" href="{% url 'category_products' category.id %}">{{ category.name }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="products">
+    <h2 style="color: bisque;">{% if selected_category %}{{ selected_category.name }}{% else %}Latest Products{% endif %}</h2>
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <a href="{% url 'product_detail' product.id %}">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            </a>
+            <div class="product-info">
+                <p class="category-name">{{ product.category.name }}</p>
+                <h3>{{ product.name }}</h3>
+                <p class="price">₹{{ product.price }}</p>
+                <div class="card-actions">
+                    <a class="btn small" href="{% url 'product_detail' product.id %}">View</a>
+                    <a class="btn small outline" href="{% url 'add_to_cart' product.id %}">Add Cart</a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <p>No products found. Add products in the admin panel.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
